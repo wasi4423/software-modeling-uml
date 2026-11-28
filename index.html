@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Modeling – UML</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--tx:#1b2430;--mu:#5a6678;--ac:#2456a6;--bd:#dde2ea;--hd:#12305f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--card:#18202b;--tx:#e6ebf2;--mu:#9aa6b8;--ac:#7fb0ff;--bd:#2a3545;--hd:#0b1e3d}}
+:root[data-theme="dark"]{--bg:#10151d;--card:#18202b;--tx:#e6ebf2;--mu:#9aa6b8;--ac:#7fb0ff;--bd:#2a3545;--hd:#0b1e3d}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--hd);color:#fff;padding:40px 20px 30px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(1.6rem,5vw,2.4rem)}
+header p{margin:2px 0;opacity:.9}
+.meta{display:inline-block;margin-top:16px;padding:12px 18px;border:1px solid rgba(255,255,255,.3);border-radius:10px;text-align:left;font-size:.95rem}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav a{white-space:nowrap;color:var(--ac);text-decoration:none;padding:4px 10px;border-radius:14px;font-size:.88rem}
+nav a:hover{background:var(--bg)}
+main{max-width:900px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:20px;margin:18px 0}
+h2{margin:0 0 8px;color:var(--ac);font-size:1.4rem}
+h3{margin:18px 0 4px;font-size:1.05rem}
+p,li{color:var(--tx)}
+.mu{color:var(--mu);font-size:.92rem}
+pre.mermaid{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;overflow-x:auto;text-align:center;margin:10px 0}
+pre.code{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;overflow-x:auto;font-size:.85rem;line-height:1.4}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+td,th{border:1px solid var(--bd);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--bg);width:30%}
+.scroll{overflow-x:auto}
+footer{text-align:center;color:var(--mu);padding:24px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Software Modeling – UML</h1>
+<p>Software Engineering &amp; Project Management</p>
+<div class="meta">
+<div><b>Submitted by:</b> Isratul Wasi (ID: IT24056)</div>
+<div><b>Submitted to:</b> Dr. Ziaur Rahman, Professor, Dept. of ICT, MBSTU</div>
+</div>
+</header>
+<nav>
+<a href="#usecase">Use Case</a><a href="#spec">Use Case Spec</a><a href="#package">Package</a><a href="#class">Class</a><a href="#sequence">Sequence</a><a href="#adv">Advanced Use Case</a><a href="#state">State</a><a href="#activity">Activity</a>
+</nav>
+<main>
+
+<section id="usecase">
+<h2>1. Use Case Diagrams</h2>
+<p>Show <b>actors</b> (outside the system), <b>use cases</b> (ovals inside the <b>system boundary</b>) and <b>communication relationships</b> (lines) between them.</p>
+<pre class="mermaid">
+flowchart LR
+Cu[Customer]
+subgraph S[Mail order system]
+PO([PlaceOrder])
+CO([CancelOrder])
+CS([CheckOrderStatus])
+SC([SendCatalog])
+SP([ShipProduct])
+end
+SH[Shipping Company]
+DI[Dispatcher]
+Cu --- PO & CO & CS & SC
+SP --- SH
+SP --- DI
+</pre>
+</section>
+
+<section id="spec">
+<h2>2. Use Case Specification</h2>
+<p>Each use case is described in text: name, ID, actors, preconditions, flow of events, postconditions. Branches appear as <b>if</b> steps (normal process) or <b>alternative flows</b> (can occur any time). Loops use <b>for / while</b> (rarely).</p>
+<div class="scroll"><table>
+<tr><th>Use case</th><td>PayVAT</td></tr>
+<tr><th>ID</th><td>UC1</td></tr>
+<tr><th>Actors</th><td>Company, Government</td></tr>
+<tr><th>Preconditions</th><td>It is the end of a business quarter.</td></tr>
+<tr><th>Flow of events</th><td>1. Company starts the use case.<br>2. System determines VAT owed.<br>3. System sends electronic payment to Government.</td></tr>
+<tr><th>Postconditions</th><td>Government receives the correct amount of VAT.</td></tr>
+</table></div>
+<pre class="mermaid">
+flowchart TD
+A([Customer selects display basket]) --> B{Items in basket?}
+B -- No --> C[Inform: basket empty] --> E((End))
+B -- Yes --> D[Display items: ID, name, qty, price] --> E
+D -. "Alt flow: leave screen / system" .-> E
+</pre>
+</section>
+
+<section id="package">
+<h2>3. Package Diagrams</h2>
+<p>Packages group elements logically. A <b>dependency</b> A → B means A uses functionality of B, so changing B may affect A.</p>
+<pre class="mermaid">
+flowchart TB
+V["&lt;&lt;subsystem&gt;&gt;<br/>AddressBookView"]
+C["&lt;&lt;subsystem&gt;&gt;<br/>AddressBookControl"]
+M["&lt;&lt;subsystem&gt;&gt;<br/>AddressBookModel"]
+V -.-> C
+C -.-> V
+C -.-> M
+V -.-> M
+</pre>
+</section>
+
+<section id="class">
+<h2>4. Class Diagrams</h2>
+<h3>Class notation</h3>
+<p class="mu">operationName(parameterName: parameterType): returnType; “–” private, “+” public.</p>
+<pre class="mermaid">
+classDiagram
+class Rectangle{
+-height: int
+-width: int
++getArea() int
++resize(h: int, w: int)
+}
+</pre>
+<h3>Associations &amp; multiplicity (with labels and roles)</h3>
+<pre class="mermaid">
+classDiagram
+Employee "*" --> "1" Company : worksFor
+AdministrativeAssistant "*" -- "1..*" Manager : supervisor
+Company "1" -- "1" BoardOfDirectors
+Office "0..1" --> "*" Employee : allocatedTo
+Person "0,3..8" -- "*" BoardOfDirectors : boardMember
+Course "*" -- "*" Course : prerequisite
+Day "1" --> "*" Note
+</pre>
+<p class="mu">Reflexive: Course–Course (prerequisite / successor). Arrow = directional (Day refers to Note).</p>
+<h3>Aggregation vs Composition</h3>
+<p><b>Aggregation</b>: part–whole, parts can be shared (passed in via constructor). <b>Composition</b>: parts cannot be shared (created by the whole, no getters).</p>
+<pre class="mermaid">
+classDiagram
+Order o-- "1" Address
+Company o-- "1" Address
+Building "1" *-- "*" Room
+</pre>
+<pre class="code">class Order { private Address addr;
+  Order(Address a){ addr = a; } }          // shared
+class Building { private Room livingRoom;
+  Building(){ livingRoom = new Room(); } } // owned</pre>
+<h3>Generalization &amp; Interfaces</h3>
+<p>Generalization = inheritance (discriminator labels the criterion). An interface specifies a contract that unrelated classes can fulfil.</p>
+<pre class="mermaid">
+classDiagram
+Animal &lt;|-- AquaticAnimal : habitat
+Animal &lt;|-- LandAnimal : habitat
+Person &lt;|-- Employee
+Machine &lt;|-- ATM
+class Cashier{
+&lt;&lt;interface&gt;&gt;
+withdraw()
+deposit()
+}
+Cashier &lt;|.. Employee
+Cashier &lt;|.. ATM
+</pre>
+</section>
+
+<section id="sequence">
+<h2>5. Sequence Diagrams</h2>
+<p>Show how objects collaborate over time to realize a use case. Rectangles are method executions; dashed arrow = create / return. Use <b>opt</b>, <b>alt</b> and <b>loop</b> fragments.</p>
+<h3>Optional interaction (opt)</h3>
+<pre class="mermaid">
+sequenceDiagram
+participant G as :GUI
+participant CS as :CourseSection
+participant S as aStudent:Student
+participant C as :Course
+G->>CS: requestToRegister(aStudent)
+CS->>C: prereq := getPrerequisite()
+CS->>S: hasPrerequisite := hasPassedCourse(prereq)
+opt hasPrerequisite
+CS-->>R: create
+participant R as :Registration
+R->>S: addToSchedule()
+R->>CS: addToRegistrationList()
+end
+CS-->>G: done
+</pre>
+<h3>Alternative (alt)</h3>
+<pre class="mermaid">
+sequenceDiagram
+sender->>receiver1: message1()
+alt condition1
+sender->>receiver2: message2()
+else condition2
+sender->>receiver1: message3()
+else otherwise
+sender->>receiver2: message4()
+end
+</pre>
+<h3>Iteration (loop)</h3>
+<pre class="mermaid">
+sequenceDiagram
+actor U
+U->>Bill: computeTotal()
+loop 0..numPurchases
+Bill->>Purchase: getSubtotal()
+Purchase->>Item: getUnitPrice()
+end
+</pre>
+</section>
+
+<section id="adv">
+<h2>6. Use Case Diagrams – Advanced</h2>
+<p><b>Generalization</b> specializes use cases and actors. <b>«extend»</b>: a complex/shared branching flow. <b>«include»</b>: a complex/shared part of the normal flow.</p>
+<pre class="mermaid">
+flowchart BT
+SA[System Administrator] -->|is-a| OU[Ordinary User]
+OU --- OF([Open file])
+OT([Open file by typing name]) -->|specializes| OF
+OB([Open file by browsing]) -->|specializes| OF
+NE([Attempt to open file that does not exist]) -. "«extend»" .-> OT
+OB -. "«include»" .-> BF([Browse for file])
+</pre>
+</section>
+
+<section id="state">
+<h2>7. State Diagrams</h2>
+<p>An object/system is in one state at a time. Transitions are labelled <code>trigger [guard] / action</code>. States may have <code>entry</code>, <code>exit</code> and <code>do</code> behaviour. Black circle = start, ringed circle = end.</p>
+<h3>Tic-tac-toe</h3>
+<pre class="mermaid">
+stateDiagram-v2
+[*] --> XTurn
+XTurn --> OTurn
+OTurn --> XTurn
+XTurn --> XWin
+XTurn --> Tie
+OTurn --> Tie
+OTurn --> OWin
+XWin --> [*]
+Tie --> [*]
+OWin --> [*]
+</pre>
+<h3>Traffic light (time-outs)</h3>
+<pre class="mermaid">
+stateDiagram-v2
+[*] --> RedLight
+RedLight --> GreenLight : after(30s)
+GreenLight --> YellowLight : after(25s)
+YellowLight --> RedLight : after(5s)
+</pre>
+<h3>State behaviours</h3>
+<pre class="mermaid">
+stateDiagram-v2
+ProposeSelection --> MusicPlaying : press button
+MusicPlaying --> ProposeSelection
+MusicPlaying : do / play chosen selection
+ProposeSelection : entry / welcome
+ProposeSelection : exit / thanks
+</pre>
+</section>
+
+<section id="activity">
+<h2>8. Activity Diagrams</h2>
+<p>Model processes/algorithms. Strength: <b>concurrency</b> via <b>fork</b> (1 in, many out), <b>join</b> (many in, 1 out) and rendezvous. <b>Swimlanes</b> assign activities to classes (Student, CourseSection).</p>
+<pre class="mermaid">
+flowchart TD
+S((Start)) --> R[CourseSection: Receive registration request]
+R --> F{{Fork}}
+F --> P[Student: Check prerequisites]
+F --> V[CourseSection: Verify course not full]
+P -->|hasPrereqs| J
+P -->|doesNotHavePrereqs| SP[Student: Check special permission]
+SP -->|hasPermission| J
+SP -->|noPermission| X1((End))
+V -->|notFull| J
+V -->|full| X2((End))
+J{{Join}} --> CR[CourseSection: Complete registration] --> E((End))
+</pre>
+</section>
+
+</main>
+<footer>Source: Lethbridge &amp; Laganière, <i>Object-Oriented Software Engineering</i> (2005) · Isratul Wasi, IT24056</footer>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+mermaid.initialize({startOnLoad:true,theme:dark?"dark":"default"});
+</script>
+</body>
+</html>
