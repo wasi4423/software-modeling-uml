@@ -12,7 +12,7 @@
 ![Theme](https://img.shields.io/badge/Theme-Light%20%2F%20Dark-111827?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Complete-2ea44f?style=for-the-badge)
 
-[🌐 **View Live Website**](https://claude.ai/artifact/RnuihKy3g1tiDHMN9R3u8B) &nbsp;•&nbsp; [📄 **Source Code**](./uml-modeling.html) &nbsp;•&nbsp; [📚 **Reference**](#-references)
+[🌐 **View Live Website**](https://wasi4423.github.io/software-modeling-uml/) &nbsp;•&nbsp; 
 
 </div>
 
